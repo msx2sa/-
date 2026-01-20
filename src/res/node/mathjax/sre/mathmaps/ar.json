@@ -1,0 +1,384 @@
+import React, { useState, useMemo } from 'react';
+import { Search, Book, Calculator, Globe } from 'lucide-react';
+
+const عارضالرموزالرياضية = () => {
+  const [كلمةالبحث, ضبطكلمةالبحث] = useState('');
+  const [الفئةالمختارة, ضبطالفئةالمختارة] = useState('الكل');
+
+  // البيانات من الملف المرسل
+  const البياناتالأصلية = useMemo(() => ({
+    "الأبجديات": {
+      "لاتينيةصغيرة": ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"],
+      "لاتينيةكبيرة": ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"],
+      "يونانيةصغيرة": [
+        {اسم: "nabla", رمز: "∇", عربي: "نابلا"},
+        {اسم: "alpha", رمز: "α", عربي: "ألفا"},
+        {اسم: "beta", رمز: "β", عربي: "بيتا"},
+        {اسم: "gamma", رمز: "γ", عربي: "جاما"},
+        {اسم: "delta", رمز: "δ", عربي: "دلتا"},
+        {اسم: "epsilon", رمز: "ε", عربي: "إبسيلون"},
+        {اسم: "zeta", رمز: "ζ", عربي: "زيتا"},
+        {اسم: "eta", رمز: "η", عربي: "إيتا"},
+        {اسم: "theta", رمز: "θ", عربي: "ثيتا"},
+        {اسم: "iota", رمز: "ι", عربي: "يوتا"},
+        {اسم: "kappa", رمز: "κ", عربي: "كابا"},
+        {اسم: "lambda", رمز: "λ", عربي: "لامدا"},
+        {اسم: "mu", رمز: "μ", عربي: "ميو"},
+        {اسم: "nu", رمز: "ν", عربي: "نيو"},
+        {اسم: "xi", رمز: "ξ", عربي: "كسي"},
+        {اسم: "pi", رمز: "π", عربي: "باي"},
+        {اسم: "rho", رمز: "ρ", عربي: "رو"},
+        {اسم: "sigma", رمز: "σ", عربي: "سيجما"},
+        {اسم: "tau", رمز: "τ", عربي: "تاو"},
+        {اسم: "phi", رمز: "φ", عربي: "فاي"},
+        {اسم: "chi", رمز: "χ", عربي: "خي"},
+        {اسم: "psi", رمز: "ψ", عربي: "بساي"},
+        {اسم: "omega", رمز: "ω", عربي: "أوميجا"}
+      ],
+      "يونانيةكبيرة": [
+        {اسم: "Alpha", رمز: "Α", عربي: "ألفا كبيرة"},
+        {اسم: "Beta", رمز: "Β", عربي: "بيتا كبيرة"},
+        {اسم: "Gamma", رمز: "Γ", عربي: "جاما كبيرة"},
+        {اسم: "Delta", رمز: "Δ", عربي: "دلتا كبيرة"},
+        {اسم: "Sigma", رمز: "Σ", عربي: "سيجما كبيرة"},
+        {اسم: "Omega", رمز: "Ω", عربي: "أوميجا كبيرة"}
+      ],
+      "عربية": ["ا","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي"]
+    },
+    "الأرقام": {
+      "صفر": "zero",
+      "آحاد": ["","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"],
+      "عشرات": ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"],
+      "كبيرة": ["","thousand","million","billion","trillion"],
+      "عربية": ["واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة"],
+      "هندية": ["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"]
+    },
+    "الدوال": {
+      "جبرية": [
+        {مفتاح: "deg", عربي: "درجة", وصف: "degree"},
+        {مفتاح: "det", عربي: "محدد", وصف: "determinant"},
+        {مفتاح: "dim", عربي: "بُعد", وصف: "dimension"},
+        {مفتاح: "hom", عربي: "تشاكل", وصف: "homomorphism"},
+        {مفتاح: "ker", عربي: "نواة", وصف: "kernel"},
+        {مفتاح: "Tr", عربي: "أثر", وصف: "trace"}
+      ],
+      "أساسية": [
+        {مفتاح: "log", عربي: "لو", وصف: "logarithm"},
+        {مفتاح: "ln", عربي: "لوطبيعي", وصف: "natural log"},
+        {مفتاح: "lg", عربي: "لو10", وصف: "log base 10"},
+        {مفتاح: "exp", عربي: "أس", وصف: "exponential"},
+        {مفتاح: "gcd", عربي: "ق.م.أ", وصف: "greatest common divisor"},
+        {مفتاح: "lcm", عربي: "م.م.م", وصف: "least common multiple"},
+        {مفتاح: "lim", عربي: "نهاية", وصف: "limit"},
+        {مفتاح: "max", عربي: "أعظم", وصف: "maximum"},
+        {مفتاح: "min", عربي: "أصغر", وصف: "minimum"},
+        {مفتاح: "sup", عربي: "حد أعلى", وصف: "supremum"},
+        {مفتاح: "inf", عربي: "حد أدنى", وصف: "infimum"}
+      ],
+      "مثلثية": [
+        {مفتاح: "sin", عربي: "جا", وصف: "sine - جيب"},
+        {مفتاح: "cos", عربي: "جتا", وصف: "cosine - جيب التمام"},
+        {مفتاح: "tan", عربي: "ظا", وصف: "tangent - الظل"},
+        {مفتاح: "cot", عربي: "ظتا", وصف: "cotangent - ظل التمام"},
+        {مفتاح: "sec", عربي: "قا", وصف: "secant - القاطع"},
+        {مفتاح: "csc", عربي: "قتا", وصف: "cosecant - قاطع التمام"},
+        {مفتاح: "arcsin", عربي: "جا⁻¹", وصف: "arc sine"},
+        {مفتاح: "arccos", عربي: "جتا⁻¹", وصف: "arc cosine"},
+        {مفتاح: "arctan", عربي: "ظا⁻¹", وصف: "arc tangent"}
+      ],
+      "زائدية": [
+        {مفتاح: "sinh", عربي: "جاز", وصف: "hyperbolic sine"},
+        {مفتاح: "cosh", عربي: "جتاز", وصف: "hyperbolic cosine"},
+        {مفتاح: "tanh", عربي: "ظاز", وصف: "hyperbolic tangent"},
+        {مفتاح: "coth", عربي: "ظتاز", وصف: "hyperbolic cotangent"}
+      ]
+    },
+    "الرموز": {
+      "أساسية": [
+        {رمز: "+", عربي: "زائد", وصف: "plus"},
+        {رمز: "−", عربي: "ناقص", وصف: "minus"},
+        {رمز: "×", عربي: "ضرب", وصف: "times"},
+        {رمز: "÷", عربي: "قسمة", وصف: "division"},
+        {رمز: "=", عربي: "يساوي", وصف: "equals"},
+        {رمز: "≠", عربي: "لا يساوي", وصف: "not equals"},
+        {رمز: "<", عربي: "أصغر من", وصف: "less than"},
+        {رمز: ">", عربي: "أكبر من", وصف: "greater than"},
+        {رمز: "≤", عربي: "أصغر أو يساوي", وصف: "less than or equal"},
+        {رمز: "≥", عربي: "أكبر أو يساوي", وصف: "greater than or equal"}
+      ],
+      "متقدمة": [
+        {رمز: "∫", عربي: "تكامل", وصف: "integral"},
+        {رمز: "∑", عربي: "مجموع", وصف: "sum"},
+        {رمز: "∏", عربي: "جداء", وصف: "product"},
+        {رمز: "√", عربي: "جذر تربيعي", وصف: "square root"},
+        {رمز: "∞", عربي: "لانهاية", وصف: "infinity"},
+        {رمز: "∂", عربي: "مشتقة جزئية", وصف: "partial derivative"},
+        {رمز: "∇", عربي: "نابلا", وصف: "nabla"},
+        {رمز: "∈", عربي: "ينتمي إلى", وصف: "element of"},
+        {رمز: "∉", عربي: "لا ينتمي إلى", وصف: "not element of"},
+        {رمز: "∪", عربي: "اتحاد", وصف: "union"},
+        {رمز: "∩", عربي: "تقاطع", وصف: "intersection"},
+        {رمز: "⊂", عربي: "مجموعة جزئية", وصف: "subset"},
+        {رمز: "⊃", عربي: "مجموعة شاملة", وصف: "superset"},
+        {رمز: "∅", عربي: "مجموعة خالية", وصف: "empty set"},
+        {رمز: "∀", عربي: "لكل", وصف: "for all"},
+        {رمز: "∃", عربي: "يوجد", وصف: "there exists"},
+        {رمز: "∴", عربي: "إذن", وصف: "therefore"},
+        {رمز: "∵", عربي: "لأن", وصف: "because"}
+      ]
+    }
+  }), []);
+
+  const الفئات = [
+    { معرف: 'الكل', اسم: 'الكل', أيقونة: Book },
+    { معرف: 'عربية', اسم: 'حروف عربية', أيقونة: Globe },
+    { معرف: 'لاتينية', اسم: 'حروف لاتينية', أيقونة: Book },
+    { معرف: 'يونانية', اسم: 'حروف يونانية', أيقونة: Calculator },
+    { معرف: 'أرقام', اسم: 'أرقام', أيقونة: Calculator },
+    { معرف: 'دوال', اسم: 'دوال رياضية', أيقونة: Calculator },
+    { معرف: 'رموز', اسم: 'رموز', أيقونة: Calculator }
+  ];
+
+  const احصلعلىالبياناتالمفلترة = useMemo(() => {
+    const النتائج = [];
+    const بحثصغير = كلمةالبحث.toLowerCase();
+
+    // الحروف العربية
+    if (الفئةالمختارة === 'الكل' || الفئةالمختارة === 'عربية') {
+      البياناتالأصلية.الأبجديات.عربية.forEach((حرف, فهرس) => {
+        if (بحثصغير === '' || حرف.includes(كلمةالبحث)) {
+          النتائج.push({
+            رمز: حرف,
+            فئة: 'حروف عربية',
+            وصف: `الحرف العربي ${حرف} - الترتيب ${فهرس + 1}`
+          });
+        }
+      });
+    }
+
+    // الحروف اللاتينية
+    if (الفئةالمختارة === 'الكل' || الفئةالمختارة === 'لاتينية') {
+      البياناتالأصلية.الأبجديات.لاتينيةصغيرة.forEach((حرف) => {
+        if (بحثصغير === '' || حرف.toLowerCase().includes(بحثصغير)) {
+          النتائج.push({
+            رمز: حرف,
+            فئة: 'حروف لاتينية صغيرة',
+            وصف: `الحرف ${حرف.toUpperCase()}`
+          });
+        }
+      });
+      
+      البياناتالأصلية.الأبجديات.لاتينيةكبيرة.forEach((حرف) => {
+        if (بحثصغير === '' || حرف.toLowerCase().includes(بحثصغير)) {
+          النتائج.push({
+            رمز: حرف,
+            فئة: 'حروف لاتينية كبيرة',
+            وصف: `الحرف ${حرف}`
+          });
+        }
+      });
+    }
+
+    // الحروف اليونانية
+    if (الفئةالمختارة === 'الكل' || الفئةالمختارة === 'يونانية') {
+      البياناتالأصلية.الأبجديات.يونانيةصغيرة.forEach((حرف) => {
+        if (بحثصغير === '' || 
+            حرف.عربي.includes(كلمةالبحث) || 
+            حرف.اسم.toLowerCase().includes(بحثصغير)) {
+          النتائج.push({
+            رمز: حرف.رمز,
+            فئة: 'حروف يونانية صغيرة',
+            وصف: `${حرف.عربي} (${حرف.اسم})`
+          });
+        }
+      });
+      
+      البياناتالأصلية.الأبجديات.يونانيةكبيرة.forEach((حرف) => {
+        if (بحثصغير === '' || 
+            حرف.عربي.includes(كلمةالبحث) || 
+            حرف.اسم.toLowerCase().includes(بحثصغير)) {
+          النتائج.push({
+            رمز: حرف.رمز,
+            فئة: 'حروف يونانية كبيرة',
+            وصف: `${حرف.عربي} (${حرف.اسم})`
+          });
+        }
+      });
+    }
+
+    // الأرقام
+    if (الفئةالمختارة === 'الكل' || الفئةالمختارة === 'أرقام') {
+      البياناتالأصلية.الأرقام.هندية.forEach((رقم, فهرس) => {
+        const اسمعربي = البياناتالأصلية.الأرقام.عربية[فهرس] || 'صفر';
+        if (بحثصغير === '' || 
+            رقم.includes(كلمةالبحث) || 
+            اسمعربي.includes(كلمةالبحث)) {
+          النتائج.push({
+            رمز: رقم,
+            فئة: 'أرقام هندية',
+            وصف: اسمعربي
+          });
+        }
+      });
+    }
+
+    // الدوال
+    if (الفئةالمختارة === 'الكل' || الفئةالمختارة === 'دوال') {
+      ['جبرية', 'أساسية', 'مثلثية', 'زائدية'].forEach((نوع) => {
+        البياناتالأصلية.الدوال[نوع]?.forEach((دالة) => {
+          if (بحثصغير === '' || 
+              دالة.عربي.includes(كلمةالبحث) ||
+              دالة.مفتاح.toLowerCase().includes(بحثصغير) ||
+              دالة.وصف.toLowerCase().includes(بحثصغير)) {
+            النتائج.push({
+              رمز: دالة.عربي,
+              فئة: `دوال ${نوع}`,
+              وصف: `${دالة.مفتاح} - ${دالة.وصف}`
+            });
+          }
+        });
+      });
+    }
+
+    // الرموز
+    if (الفئةالمختارة === 'الكل' || الفئةالمختارة === 'رموز') {
+      ['أساسية', 'متقدمة'].forEach((نوع) => {
+        البياناتالأصلية.الرموز[نوع]?.forEach((رمز) => {
+          if (بحثصغير === '' || 
+              رمز.عربي.includes(كلمةالبحث) ||
+              رمز.وصف.toLowerCase().includes(بحثصغير)) {
+            النتائج.push({
+              رمز: رمز.رمز,
+              فئة: `رموز ${نوع}`,
+              وصف: `${رمز.عربي} (${رمز.وصف})`
+            });
+          }
+        });
+      });
+    }
+
+    return النتائج;
+  }, [كلمةالبحث, الفئةالمختارة, البياناتالأصلية]);
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 p-6" dir="rtl">
+      <div className="max-w-7xl mx-auto">
+        {/* العنوان */}
+        <div className="text-center mb-8">
+          <h1 className="text-5xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-3 flex items-center justify-center gap-3">
+            <Calculator className="w-12 h-12 text-indigo-600" />
+            عارض الرموز الرياضية العربية
+          </h1>
+          <p className="text-gray-600 text-lg">استكشف الرموز والدوال الرياضية بالعربية 🇸🇦</p>
+        </div>
+
+        {/* البحث */}
+        <div className="bg-white rounded-2xl shadow-xl p-6 mb-6 border-2 border-indigo-100">
+          <div className="relative">
+            <Search className="absolute right-4 top-1/2 transform -translate-y-1/2 text-indigo-400 w-6 h-6" />
+            <input
+              type="text"
+              placeholder="ابحث عن رمز، دالة، أو حرف... (مثال: جا، ألفا، تكامل)"
+              className="w-full pr-14 pl-4 py-4 text-lg border-2 border-gray-200 rounded-xl focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200 transition-all"
+              value={كلمةالبحث}
+              onChange={(ح) => ضبطكلمةالبحث(ح.target.value)}
+            />
+          </div>
+        </div>
+
+        {/* الفئات */}
+        <div className="flex gap-3 mb-6 flex-wrap justify-center">
+          {الفئات.map((فئة) => {
+            const الأيقونة = فئة.أيقونة;
+            return (
+              <button
+                key={فئة.معرف}
+                onClick={() => ضبطالفئةالمختارة(فئة.معرف)}
+                className={`flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm transition-all transform hover:scale-105 ${
+                  الفئةالمختارة === فئة.معرف
+                    ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-lg'
+                    : 'bg-white text-gray-700 hover:bg-indigo-50 shadow-md'
+                }`}
+              >
+                <الأيقونة className="w-5 h-5" />
+                {فئة.اسم}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* عدد النتائج */}
+        {كلمةالبحث && (
+          <div className="text-center mb-4">
+            <span className="bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full font-bold">
+              تم العثور على {احصلعلىالبياناتالمفلترة.length} نتيجة
+            </span>
+          </div>
+        )}
+
+        {/* النتائج */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          {احصلعلىالبياناتالمفلترة.length === 0 ? (
+            <div className="col-span-full text-center py-16 bg-white rounded-2xl shadow-lg">
+              <div className="text-6xl mb-4">🔍</div>
+              <p className="text-gray-500 text-xl font-medium">لا توجد نتائج</p>
+              <p className="text-gray-400 mt-2">جرب كلمات بحث أخرى</p>
+            </div>
+          ) : (
+            احصلعلىالبياناتالمفلترة.slice(0, 100).map((عنصر, فهرس) => (
+              <div
+                key={فهرس}
+                className="bg-white rounded-xl shadow-md hover:shadow-2xl transition-all transform hover:scale-105 p-5 border border-gray-100"
+              >
+                <div className="flex items-start justify-between mb-3">
+                  <div className="text-4xl font-bold bg-gradient-to-br from-indigo-500 to-purple-500 text-white px-4 py-3 rounded-lg shadow-md">
+                    {عنصر.رمز}
+                  </div>
+                  <span className="text-xs bg-gradient-to-r from-blue-100 to-indigo-100 text-indigo-800 px-3 py-1 rounded-full font-bold">
+                    {عنصر.فئة}
+                  </span>
+                </div>
+                <p className="text-gray-700 font-medium leading-relaxed">{عنصر.وصف}</p>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* معلومات إضافية */}
+        <div className="mt-10 bg-white rounded-2xl shadow-xl p-8 border-2 border-indigo-100">
+          <h3 className="text-2xl font-bold text-indigo-900 mb-6 flex items-center gap-2">
+            📊 الإحصائيات
+          </h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            <div className="text-center p-5 bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl shadow-md">
+              <div className="text-3xl font-bold text-blue-600">28</div>
+              <div className="text-sm text-gray-700 font-medium">حرف عربي</div>
+            </div>
+            <div className="text-center p-5 bg-gradient-to-br from-green-50 to-green-100 rounded-xl shadow-md">
+              <div className="text-3xl font-bold text-green-600">52</div>
+              <div className="text-sm text-gray-700 font-medium">حرف لاتيني</div>
+            </div>
+            <div className="text-center p-5 bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl shadow-md">
+              <div className="text-3xl font-bold text-purple-600">29</div>
+              <div className="text-sm text-gray-700 font-medium">حرف يوناني</div>
+            </div>
+            <div className="text-center p-5 bg-gradient-to-br from-yellow-50 to-yellow-100 rounded-xl shadow-md">
+              <div className="text-3xl font-bold text-yellow-600">10</div>
+              <div className="text-sm text-gray-700 font-medium">أرقام</div>
+            </div>
+            <div className="text-center p-5 bg-gradient-to-br from-red-50 to-red-100 rounded-xl shadow-md">
+              <div className="text-3xl font-bold text-red-600">40+</div>
+              <div className="text-sm text-gray-700 font-medium">دالة رياضية</div>
+            </div>
+            <div className="text-center p-5 bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl shadow-md">
+              <div className="text-3xl font-bold text-orange-600">{احصلعلىالبياناتالمفلترة.length}</div>
+              <div className="text-sm text-gray-700 font-medium">نتيجة حالية</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default عارضالرموزالرياضية;
