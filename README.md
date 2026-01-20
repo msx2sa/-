@@ -5,7 +5,7 @@
 ### اللغات:
 
 [English](README_en.md) |
-عربي{](README.md_ar)
+[عربي](README.md_ar)
 
 # 🧠📄 Local AI OCR (الإصدار 2.2.1)
 
@@ -99,4 +99,3 @@
 * في حال ظهور أخطاء متعلقة بـ GPU، استخدم `run_wlog.cmd` لعرض سجلات الأخطاء، أو استخدم `run_cpu-only.cmd` لتشغيل البرنامج دون GPU.
 
 * خيار "Markdown Document (keep formatting)" لا يُنتج مخرجات: جرّب استخدام وضع "Free OCR".
-
