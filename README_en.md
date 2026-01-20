@@ -2,7 +2,7 @@
 
 ### Languages:
 [English](README_en.md) |
-[Tiếng Việt](README.md)
+[arabic](README.md)
 
 # Local AI OCR (v2.2.1)
 
