@@ -5,7 +5,7 @@
 ### اللغات:
 
 [English](README_en.md) |
-[Tiếng Việt](README.md)
+[عربي](README.md)
 
 # 🧠📄 Local AI OCR (الإصدار 2.2.1)
 
